@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 
-public record UniChatEventGift(
+public record UniChatEventCheer(
     String channelId,
     @Nullable String channelName,
     String platform,
@@ -27,17 +27,18 @@ public record UniChatEventGift(
     @Nullable String authorProfilePictureUrl,
     List<UniChatBadge> authorBadges,
     String authorType,
-    @Nullable String giftId,
-    @Nullable String giftTitle,
-    @Nullable String giftDescription,
-    @Nullable Long giftCost,
-    @Nullable String giftIconUrl,
+    @Nullable Long value,
+    @Nullable String currency,
+    @Nullable String cheerId,
+    @Nullable String cheerTitle,
+    @Nullable String cheerDescription,
+    @Nullable String cheerIconUrl,
     String messageId,
     @Nullable String messageText,
     List<UniChatEmote> emotes,
     long timestamp
 ) implements UniChatEvent {
 
-    public static final String TYPE = "unichat:gift";
+    public static final String TYPE = "unichat:cheer";
 
 }

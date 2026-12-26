@@ -42,8 +42,8 @@
 //        }
 //    },
 //    {
-//        "name": "Shoutout twitch donation",
-//        "onEvent": "unichat:donate",
+//        "name": "Shoutout twitch bits",
+//        "onEvent": "unichat:cheer",
 //        "conditions": [
 //            { "property":  "platform", "operator": "EQUALS", "value": "twitch" }
 //        ],

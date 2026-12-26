@@ -21,7 +21,7 @@
     "gui.unichat_adapter.event.sponsor_gift": "Sponsorship Gift",
     "gui.unichat_adapter.event.raid": "Raid",
     "gui.unichat_adapter.event.redemption": "Twitch redemptions",
-    "gui.unichat_adapter.event.gift": "YouTube jewels",
+    "gui.unichat_adapter.event.cheer": "Twitch bits and YouTube jewels",
     "_comment_": "<====================[ END EVENT KEYS ]====================>",
     "_comment_": "<====================[ OPERATOR KEYS ]====================>",
     "gui.unichat_adapter.operator.equals": "==",

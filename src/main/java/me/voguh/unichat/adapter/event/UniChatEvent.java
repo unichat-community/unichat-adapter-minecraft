@@ -19,6 +19,6 @@ public sealed interface UniChatEvent permits
     UniChatEventSponsorGift,
     UniChatEventRaid,
     UniChatEventRedemption,
-    UniChatEventGift {
+    UniChatEventCheer {
 
 }

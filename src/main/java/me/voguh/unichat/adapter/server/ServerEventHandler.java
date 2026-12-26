@@ -21,11 +21,12 @@ import me.voguh.unichat.adapter.util.JSONParser;
 import me.voguh.unichat.adapter.worker.Workers;
 import net.minecraft.server.MinecraftServer;
 
+import java.util.Set;
+
 public enum ServerEventHandler {
     INSTANCE;
 
-    private static final String TYPE_CONNECTED = "unichat:connected";
-    private static final String TYPE_HISTORY = "unichat:history";
+    private static final Set<String> IGNORED_TYPES = Set.of("unichat:connected", "unichat:history", "unichat:clear", "unichat:custom", "unichat:userstore_update");
 
     /* ====================================================================== */
 
@@ -38,7 +39,7 @@ public enum ServerEventHandler {
         JsonObject envelope = JsonParser.parseString(raw).getAsJsonObject();
 
         String eventType = envelope.get("type").getAsString();
-        if (eventType.equals(TYPE_CONNECTED) || eventType.equals(TYPE_HISTORY)) {
+        if (IGNORED_TYPES.contains(eventType)) {
             return;
         }
 
