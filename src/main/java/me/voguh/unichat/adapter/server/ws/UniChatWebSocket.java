@@ -50,7 +50,7 @@ public enum UniChatWebSocket {
 
     private UniChatWebSocket() {
         this.generation = 0;
-        this.url = "ws://localhost:9527/ws";
+        this.url = "ws://127.0.0.1:9527/ws";
         this.keepAlive = true;
         this.attempts = 0;
 
@@ -98,6 +98,7 @@ public enum UniChatWebSocket {
         this.keepAlive = true;
 
         ServerEventHandler.INSTANCE.handleConnectionStatus(ConnectionStatus.CONNECTING);
+        LOGGER.info("[UniChat Adapter] Connecting to {}", url);
         client.newWebSocketBuilder().buildAsync(URI.create(url), new SocketHandler(gen))
             .whenComplete((ws, error) -> {
                 synchronized (this) {

@@ -19,12 +19,14 @@ import me.voguh.unichat.adapter.client.gui.screen.UniChatPanelScreen;
 import me.voguh.unichat.adapter.network.UniChatNetwork;
 import me.voguh.unichat.adapter.network.packet.client.ToggleWebSocketConnectionPayload;
 import me.voguh.unichat.adapter.network.packet.client.UpdateServerSettingsPayload;
+import me.voguh.unichat.adapter.server.ServerConfig;
 import me.voguh.unichat.adapter.util.ConnectionStatus;
 import me.voguh.unichat.adapter.util.IdentifierUtils;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.Nullable;
 
 public final class UniChatServerSettingsScreen extends UniChatPanelScreen {
 
@@ -38,6 +40,8 @@ public final class UniChatServerSettingsScreen extends UniChatPanelScreen {
 
     private String websocketUrl;
     private boolean autoConnect;
+    private @Nullable CustomButton connectButton;
+    private CustomButton saveButton;
 
     /* ====================================================================== */
 
@@ -82,7 +86,7 @@ public final class UniChatServerSettingsScreen extends UniChatPanelScreen {
                 (btn) -> toggleConnection(status)
             ));
         } else if (status == ConnectionStatus.DISCONNECTED) {
-            layout.addChild(new CustomButton(
+            connectButton = layout.addChild(new CustomButton(
                 font,
                 CONTENT_WIDTH,
                 CONNECT_LABEL,
@@ -94,9 +98,17 @@ public final class UniChatServerSettingsScreen extends UniChatPanelScreen {
         /* ================================================================== */
 
         LinearLayout actions = LinearLayout.horizontal().spacing(SPACING);
-        actions.addChild(new CustomButton(font, HALF_WIDTH, IdentifierUtils.GUI_SAVE, Variant.SUCCESS, this::apply));
+        saveButton = actions.addChild(new CustomButton(font, HALF_WIDTH, IdentifierUtils.GUI_SAVE, Variant.SUCCESS, this::apply));
         actions.addChild(new CustomButton(font, HALF_WIDTH, CommonComponents.GUI_BACK, this::cancel));
         layout.addChild(actions, (settings) -> settings.paddingTop(SPACING));
+    }
+
+    @Override
+    public void tick() {
+        saveButton.active = ServerConfig.isWebSocketUrl(websocketUrl);
+        if (connectButton != null) {
+            connectButton.active = websocketUrl.equals(ServerStateHolder.INSTANCE.websocketUrl());
+        }
     }
 
     /* ====================================================================== */

@@ -45,7 +45,7 @@ public enum ServerStateHolder {
 
     public record ServerSettings(String websocketUrl, boolean autoConnect) {
 
-        public static final ServerSettings DEFAULT = new ServerSettings("ws://localhost:9527/ws", true);
+        public static final ServerSettings DEFAULT = new ServerSettings("ws://127.0.0.1:9527/ws", true);
 
     }
 

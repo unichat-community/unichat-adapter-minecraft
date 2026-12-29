@@ -19,7 +19,7 @@ public final class ServerConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     private static final ModConfigSpec.ConfigValue<String> WEBSOCKET_URL_SPEC = BUILDER
-        .define("websocketUrl", "ws://localhost:9527/ws", ServerConfig::isWebSocketUrl);
+        .define("websocketUrl", "ws://127.0.0.1:9527/ws", ServerConfig::isWebSocketUrl);
 
     private static final ModConfigSpec.BooleanValue AUTO_CONNECT_SPEC = BUILDER.define("autoConnect", false);
 
@@ -27,14 +27,15 @@ public final class ServerConfig {
 
     /* ====================================================================== */
 
-    private static boolean isWebSocketUrl(final Object url) {
+    public static boolean isWebSocketUrl(final Object url) {
         if (!(url instanceof String raw) || raw.isBlank()) {
             return false;
         }
 
         try {
-            String scheme = URI.create(raw).getScheme();
-            return "ws".equals(scheme) || "wss".equals(scheme);
+            URI uri = URI.create(raw);
+            String scheme = uri.getScheme();
+            return ("ws".equals(scheme) || "wss".equals(scheme)) && uri.getHost() != null;
         } catch (Exception e) {
             return false;
         }
